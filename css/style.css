@@ -1,0 +1,439 @@
+ /* --- 賽博龐克美學核心變數 --- */
+    :root {
+      --cyber-dark: #0B0E14;      /* 金屬深灰 */
+      --cyber-yellow: #FCEE0A;    /* 螢光黃 */
+      --cyber-pink: #FF0055;      /* 電擊粉 */
+      --cyber-cyan: #00F0FF;      /* 霓虹青 */
+      --cyber-purple: #1A0B2E;    /* 暗夜深紫 */
+      --cyber-grid: rgba(0, 240, 255, 0.07);
+    }
+
+    body {
+      background-color: var(--cyber-dark);
+      color: #E2E8F0;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 網格背景與掃描線 */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        linear-gradient(rgba(11, 14, 20, 0.8), rgba(11, 14, 20, 0.9)),
+        linear-gradient(90deg, var(--cyber-grid) 1px, transparent 1px),
+        linear-gradient(var(--cyber-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+      );
+      background-size: 100% 4px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* 霓虹字體與發光 */
+    .font-cyber {
+      font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+      text-transform: uppercase;
+    }
+    
+    .font-mono {
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .text-cyber-yellow { color: var(--cyber-yellow); }
+    .text-cyber-pink { color: var(--cyber-pink); }
+    .text-cyber-cyan { color: var(--cyber-cyan); }
+
+    .glow-cyan {
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
+    }
+    .glow-pink {
+      text-shadow: 0 0 10px rgba(255, 0, 85, 0.6), 0 0 20px rgba(255, 0, 85, 0.3);
+    }
+
+    /* --- HUD 邊角飾條設計 (HUD Corners) --- */
+    .hud-box {
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      background: rgba(11, 14, 20, 0.85);
+      position: relative;
+      clip-path: polygon(
+        0px 0px, 
+        calc(100% - 15px) 0px, 
+        100% 15px, 
+        100% 100%, 
+        15px 100%, 
+        0px calc(100% - 15px)
+      );
+      transition: all 0.3s ease;
+    }
+
+    .hud-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 15px; height: 15px;
+      border-top: 3px solid var(--cyber-yellow);
+      border-left: 3px solid var(--cyber-yellow);
+    }
+
+    .hud-box::after {
+      content: "";
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 15px; height: 15px;
+      border-bottom: 3px solid var(--cyber-cyan);
+      border-right: 3px solid var(--cyber-cyan);
+    }
+
+    .hud-box:hover {
+      border-color: rgba(0, 240, 255, 0.8);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    }
+
+    /* --- 導覽列 --- */
+    .cyber-nav {
+      background: rgba(11, 14, 20, 0.95);
+      border-bottom: 2px solid var(--cyber-pink);
+      box-shadow: 0 4px 20px rgba(255, 0, 85, 0.15);
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #39FF14;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(57, 255, 20, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(57, 255, 20, 0); }
+    }
+
+    /* --- 1. 黑客序幕 Hero Section --- */
+    #hero {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      position: relative;
+      /* 調低遮罩透明度讓圖片更明顯，並增加固定效果 */
+      background: linear-gradient(rgba(11, 14, 20, 0.3), rgba(11, 14, 20, 0.5)), url('imgs/banner.png') no-repeat center center;
+      background-size: cover;
+      background-attachment: fixed;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    }
+
+    /* 增加文字區塊的可讀性保護 */
+    #hero .col-lg-7 {
+      background: rgba(11, 14, 20, 0.4);
+      padding: 30px;
+      backdrop-filter: blur(5px);
+      border-left: 3px solid var(--cyber-pink);
+    }
+
+    .code-marquee-wrapper {
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 1px solid rgba(255, 0, 85, 0.3);
+      border-bottom: 1px solid rgba(255, 0, 85, 0.3);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 5px 0;
+    }
+
+    .code-marquee {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* 故障藝術效果 (Glitch) */
+    .glitch-title {
+      font-size: 4rem;
+      font-weight: 900;
+      position: relative;
+      color: #fff;
+      letter-spacing: 3px;
+    }
+
+    .glitch-title::before, .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--cyber-dark);
+    }
+
+    .glitch-title::before {
+      left: 2px;
+      text-shadow: -2px 0 var(--cyber-cyan);
+      clip: rect(44px, 450px, 56px, 0);
+      animation: glitch-anim 5s infinite linear alternate-reverse;
+    }
+
+    .glitch-title::after {
+      left: -2px;
+      text-shadow: -2px 0 var(--cyber-pink), 0 2px var(--cyber-yellow);
+      clip: rect(85px, 450px, 140px, 0);
+      animation: glitch-anim2 5s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim {
+      0% { clip: rect(15px, 9999px, 66px, 0); }
+      10% { clip: rect(34px, 9999px, 55px, 0); }
+      20% { clip: rect(81px, 9999px, 5px, 0); }
+      30% { clip: rect(12px, 9999px, 85px, 0); }
+      40% { clip: rect(67px, 9999px, 110px, 0); }
+      50% { clip: rect(2px, 9999px, 90px, 0); }
+      60% { clip: rect(45px, 9999px, 23px, 0); }
+      70% { clip: rect(90px, 9999px, 13px, 0); }
+      80% { clip: rect(110px, 9999px, 74px, 0); }
+      90% { clip: rect(5px, 9999px, 38px, 0); }
+      100% { clip: rect(70px, 9999px, 120px, 0); }
+    }
+
+    @keyframes glitch-anim2 {
+      0% { clip: rect(65px, 9999px, 110px, 0); }
+      10% { clip: rect(5px, 9999px, 90px, 0); }
+      20% { clip: rect(45px, 9999px, 145px, 0); }
+      30% { clip: rect(130px, 9999px, 5px, 0); }
+      40% { clip: rect(12px, 9999px, 55px, 0); }
+      50% { clip: rect(85px, 9999px, 120px, 0); }
+      60% { clip: rect(2px, 9999px, 67px, 0); }
+      70% { clip: rect(110px, 9999px, 34px, 0); }
+      80% { clip: rect(54px, 9999px, 95px, 0); }
+      90% { clip: rect(120px, 9999px, 12px, 0); }
+      100% { clip: rect(34px, 9999px, 150px, 0); }
+    }
+
+    /* 黑客過濾問答框 */
+    .filter-card {
+      border: 1px solid var(--cyber-yellow);
+      background: rgba(11, 14, 20, 0.9);
+      box-shadow: 0 0 20px rgba(252, 238, 10, 0.15);
+    }
+
+    /* --- 2. 感官記憶體 Interactive Player --- */
+    .player-container {
+      background: radial-gradient(circle at center, var(--cyber-purple) 0%, var(--cyber-dark) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+    }
+
+    /* 磁帶/黑膠 虛擬樣式 */
+    .cassette-body {
+      background: #15181F;
+      border: 3px solid #2D323E;
+      border-radius: 10px;
+      height: 180px;
+      width: 290px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5), inset 0 0 10px rgba(0, 240, 255, 0.1);
+    }
+
+    .cassette-label {
+      background: repeating-linear-gradient(
+        45deg,
+        #1f242e,
+        #1f242e 10px,
+        #2a303d 10px,
+        #2a303d 20px
+      );
+      border: 2px solid var(--cyber-pink);
+      width: 80%;
+      height: 60%;
+      position: absolute;
+      top: 10%; left: 10%;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 5px;
+    }
+
+    .cassette-spindle {
+      width: 45px;
+      height: 45px;
+      background: #090B0E;
+      border: 3px dashed var(--cyber-cyan);
+      border-radius: 50%;
+      display: inline-block;
+      margin: 0 15px;
+    }
+
+    .spinning {
+      animation: spin 3s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* 音頻波動動畫 */
+    .visualizer-bar {
+      display: inline-block;
+      width: 4px;
+      height: 5px;
+      background-color: var(--cyber-cyan);
+      margin: 0 2px;
+      transition: height 0.15s ease;
+    }
+
+    /* --- 3. 交易終端 Shop Section --- */
+    .shop-title {
+      font-weight: 900;
+      letter-spacing: 2px;
+      border-bottom: 3px solid var(--cyber-yellow);
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .cyber-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid var(--cyber-pink);
+      padding: 10px 20px;
+      font-weight: bold;
+      text-transform: uppercase;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .cyber-btn::before {
+      content: "ALERT";
+      position: absolute;
+      font-size: 8px;
+      top: -6px; left: 15px;
+      background: var(--cyber-pink);
+      padding: 0 4px;
+      color: #000;
+      display: none;
+    }
+
+    .cyber-btn:hover {
+      background: var(--cyber-pink);
+      box-shadow: 0 0 15px var(--cyber-pink);
+      color: #000;
+      font-weight: 900;
+    }
+
+    .cyber-btn:hover::before {
+      display: block;
+    }
+
+    .cyber-btn-yellow {
+      border-color: var(--cyber-yellow);
+    }
+    .cyber-btn-yellow:hover {
+      background: var(--cyber-yellow);
+      box-shadow: 0 0 15px var(--cyber-yellow);
+    }
+    .cyber-btn-yellow::before {
+      background: var(--cyber-yellow);
+      content: "ORDER";
+    }
+
+    /* 商品卡片設計 */
+    .cyber-card {
+      border: 1px solid rgba(255, 0, 85, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .cyber-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyber-pink);
+      box-shadow: 0 10px 20px rgba(255, 0, 85, 0.25);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 15px; right: 15px;
+      background-color: var(--cyber-yellow);
+      color: #000;
+      font-weight: 900;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+    }
+
+    /* 購物車抽屜 (Drawer) */
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: -400px;
+      width: 400px; height: 100%;
+      background: rgba(11, 14, 20, 0.98);
+      border-left: 2px solid var(--cyber-cyan);
+      box-shadow: -10px 0 30px rgba(0, 240, 255, 0.15);
+      z-index: 1050;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    /* 客製化捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--cyber-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--cyber-cyan);
+      border-radius: 3px;
+    }
+
+    /* 通知視窗 */
+    .cyber-toast {
+      position: fixed;
+      bottom: 20px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--cyber-pink);
+      color: #000;
+      padding: 12px 24px;
+      font-weight: 900;
+      border-radius: 0;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+      z-index: 2000;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .cyber-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* --- 輪播自訂樣式 --- */
+    #newsCarousel .carousel-indicators [data-bs-target] {
+      background-color: var(--cyber-cyan);
+      height: 4px;
+    }
+    #newsCarousel .carousel-control-prev, #newsCarousel .carousel-control-next {
+      width: 5%;
+    }
+    #newsCarousel .carousel-control-prev-icon, 
+    #newsCarousel .carousel-control-next-icon {
+      filter: hue-rotate(180deg) brightness(1.5);
+    }

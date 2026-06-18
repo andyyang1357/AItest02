@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON TERMINAL // 霓虹終端 - 台灣獨立樂團記憶販售所</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Orbitron (Cyberpunk font), Share Tech Mono (Terminal font), Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    #hero {
+      background: linear-gradient(rgba(10, 10, 15, 0.3), rgba(10, 10, 15, 0.5)), url('imgs/banner.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed; /* 增加視差滾動效果 */
+      padding: 60px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-dark cyber-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand font-cyber glow-cyan text-cyber-cyan d-flex align-items-center" href="#">
+        <img src="imgs/logo.png" alt="Neon Terminal Logo" class="me-2" style="height: 30px;">
+        NEON TERMINAL <span class="ms-2 fs-6 text-cyber-pink font-mono">// 記憶販售所</span>
+      </a>
+      <div class="d-flex align-items-center ms-auto">
+        <!-- 狀態訊號 -->
+        <div class="d-none d-md-flex align-items-center me-4 font-mono text-muted small">
+          <span class="status-indicator me-2"></span>
+          <span>連線狀態: 外部核心在線 (PORT_8080)</span>
+        </div>
+        <!-- 購物車按鈕 -->
+        <button class="btn btn-outline-info font-cyber position-relative" onclick="toggleCart(true)">
+          <i data-lucide="shopping-cart" class="d-inline-block"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 代碼跑馬燈 (黑客序幕最上方) -->
+  <div class="code-marquee-wrapper font-mono text-cyber-yellow small">
+    <div class="code-marquee">
+      &gt;&gt; [DECRYPTING_BAND_MEMORIES...] // DEC_JOINS_ONLINE // NO_PARTY_FOR_CAO_DONG // FLESH_JUICER_ACTIVE // SUNSET_ROLLERCOASTER // RE_UP_LOADING_VIBE_CORE // TARGET_AGE_GROUP: 20-40_BAND_GEEKS // STATUS: HIGH_LEVEL_HYPER_DRIVE // &gt;&gt; [DECRYPTING_BAND_MEMORIES...] // DEC_JOINS_ONLINE // NO_PARTY_FOR_CAO_DONG // FLESH_JUICER_ACTIVE // SUNSET_ROLLERCOASTER
+    </div>
+  </div>
+
+  <!-- 1. 黑客序幕 Hero Section -->
+  <section id="hero">
+    <div class="container my-5">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="font-mono text-cyber-pink glow-pink fs-5 d-block mb-2">&gt;&gt; 歡迎來到黑客音樂終端</span>
+          <h1 class="glitch-title font-cyber" data-text="NEON TERMINAL">NEON TERMINAL</h1>
+          <p class="lead mt-4 text-secondary">
+            我們是實體格式與數位封包的走私商。專門為 20-40 歲拒絕平庸、渴望反叛的樂團迷，走私最不妥協的台灣獨立樂團靈魂晶片。黑膠、磁帶、聯名周邊，一鍵載入你的感官記憶體。
+          </p>
+          
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#shop" class="cyber-btn cyber-btn-yellow text-decoration-none">進入交易終端</a>
+            <a href="#player" class="cyber-btn text-decoration-none">載入感官試聽</a>
+          </div>
+        </div>
+        
+        <!-- 黑客過濾問答框 -->
+        <div class="col-lg-5 mt-5 mt-lg-0">
+          <div class="card filter-card p-4 rounded-0">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="font-mono text-cyber-yellow fs-6 d-flex align-items-center">
+                <i data-lucide="shield-alert" class="me-2 text-cyber-yellow" style="width:18px;"></i>
+                [安全協議：受眾驗證]
+              </span>
+              <span class="font-mono text-muted small">ID: 404_VIBE</span>
+            </div>
+            
+            <div id="quiz-container">
+              <p class="font-mono small text-secondary">&gt; 系統正在分析您的樂學突觸，請完成下方密碼驗證：</p>
+              <h5 class="my-3 text-white fw-bold" id="quiz-question">「草東沒有派對」的經典曲目中，那句「殺了它，順便殺了我」是出自哪首歌？</h5>
+              
+              <div class="d-grid gap-2" id="quiz-options">
+                <button class="btn btn-outline-light btn-sm text-start font-mono" onclick="verifyQuiz(false)">A) 大風吹</button>
+                <button class="btn btn-outline-light btn-sm text-start font-mono" onclick="verifyQuiz(true)">B) 爛泥</button>
+                <button class="btn btn-outline-light btn-sm text-start font-mono" onclick="verifyQuiz(false)">C) 山海</button>
+                <button class="btn btn-outline-light btn-sm text-start font-mono" onclick="verifyQuiz(false)">D) 勇敢的人</button>
+              </div>
+            </div>
+            
+            <div id="quiz-result" class="d-none text-center py-4">
+              <i data-lucide="check-circle" class="text-success mx-auto d-block mb-2" style="width:48px;height:48px;"></i>
+              <h4 class="text-cyber-cyan font-cyber glow-cyan">驗證成功 // 歡迎黑客</h4>
+              <p class="small text-secondary mb-0">感官記憶突觸已同步，解鎖特裝版購買特權。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1.5 最新消息 / 輪播廣告 -->
+  <section id="news" class="py-5">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-12">
+          <span class="font-mono text-cyber-cyan glow-cyan fs-5 d-block mb-1">[SYSTEM_BROADCAST_v2.4]</span>
+          <h2 class="font-cyber text-white display-6">最新消息 // 密訊廣播</h2>
+        </div>
+      </div>
+
+      <div id="newsCarousel" class="carousel slide hud-box p-1" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <!-- 第一則消息 -->
+          <div class="carousel-item active" data-bs-interval="5000">
+            <div class="row align-items-center p-4">
+              <div class="col-md-6">
+                <div class="ratio ratio-16x9">
+                  <img src="imgs/banner.png" class="object-fit-cover" alt="Event Banner">
+                </div>
+              </div>
+              <div class="col-md-6 mt-4 mt-md-0 px-lg-5">
+                <span class="badge bg-info text-dark font-mono mb-2">LIMITED EVENT</span>
+                <h3 class="font-cyber text-cyber-yellow mb-3">限時行動：霓虹之夜 2026</h3>
+                <p class="text-secondary">
+                  全球首場全息投影演唱會即將在高雄地下終端展開。持有「記憶晶片」的黑客可優先接入加密頻段，體驗零延遲的神經元共振。
+                </p>
+                <button class="cyber-btn mt-2">索取接入憑證</button>
+              </div>
+            </div>
+          </div>
+          <!-- 第二則消息 --> 
+          <div class="carousel-item" data-bs-interval="5000">
+            <div class="row align-items-center p-4">
+              <div class="col-md-6">
+                <div class="ratio ratio-16x9">
+                  <img src="imgs/pic1.png" class="object-fit-cover" alt="Product News">
+                </div>
+              </div>
+              <div class="col-md-6 mt-4 mt-md-0 px-lg-5">
+                <span class="badge bg-danger font-mono mb-2">NEW ARRIVAL</span>
+                <h3 class="font-cyber text-cyber-pink mb-3">特裝版：醜奴兒「失真邊際」</h3>
+                <p class="text-secondary">
+                  草東沒有派對重置版黑膠已寫入最新防偽區塊鏈。隨箱附贈 1/1 數位藝術簽名，僅限 500 名真核心樂迷解鎖。
+                </p>
+                <button class="cyber-btn cyber-btn-yellow mt-2">立即預購封包</button>
+              </div>
+            </div>
+          </div>
+          <!-- 第三則消息 -->
+          <div class="carousel-item" data-bs-interval="5000">
+          <div class="row align-items-center p-4">
+            <div class="col-md-6">
+              <div class="ratio ratio-16x9">
+                <img src="imgs/addProduct.png" class="object-fit-cover" alt="Product News">
+              </div>
+            </div>
+            <div class="col-md-6 mt-4 mt-md-0 px-lg-5">
+              <span class="badge bg-danger font-mono mb-2">Final</span>
+              <h3 class="font-cyber text-cyber-pink mb-3">霓虹終端機系列——技術與復興的最終交響手錶」</h3>
+              <p class="text-secondary">
+                最後限量版——立即典藏，重燃2026的噪音
+              </p>
+              <button class="cyber-btn cyber-btn-yellow mt-2">立即預購封包</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#newsCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#newsCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分割線裝飾 -->
+  <div class="container">
+    <hr style="border-top: 2px dashed rgba(0, 240, 255, 0.4);">
+  </div>
+
+  <!-- 2. 感官記憶體 Interactive Player -->
+  <section id="player" class="py-5">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-lg-8 mx-auto">
+          <span class="font-mono text-cyber-cyan glow-cyan fs-5 d-block mb-1">[NEURAL_STREAMER_v1.0]</span>
+          <h2 class="font-cyber text-white display-6">感官記憶體 // 音頻串流裝置</h2>
+          <p class="text-secondary">在此試聽 30 秒由台灣獨立樂團提煉出的靈魂記憶切片。插上耳機，接受感官同步。</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="player-container hud-box p-4 p-md-5">
+            <div class="row align-items-center">
+              
+              <!-- 樂團卡帶/視覺特效 -->
+              <div class="col-md-5 mb-4 mb-md-0 text-center">
+                <div class="cassette-body">
+                  <div class="cassette-label">
+                    <span class="font-cyber text-cyber-pink small fw-bold mb-1">MEM_CHIP // TYPE-IV</span>
+                    <span class="font-mono text-white text-center px-2" id="current-cassette-title" style="font-size: 0.85rem; line-height: 1.2;">
+                      落日飛車 - SOFT STORM
+                    </span>
+                    <div class="d-flex justify-content-center mt-3">
+                      <div class="cassette-spindle" id="spindle-left"></div>
+                      <div class="cassette-spindle" id="spindle-right"></div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 偽音頻發光圖表 -->
+                <div class="mt-4" id="visualizer">
+                  <!-- JS 會在這裡動態生成 bar -->
+                </div>
+              </div>
+
+              <!-- 音樂播放器控制與故事 -->
+              <div class="col-md-7 ps-md-5">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-danger font-cyber">DECRYPTED</span>
+                  <span class="font-mono text-cyber-yellow small">CHIP_STRENGTH: 320kbps</span>
+                </div>
+                
+                <h3 class="text-white font-cyber mb-1" id="track-name">過場 / 爛泥</h3>
+                <h5 class="text-cyber-cyan font-cyber mb-4" id="band-name">草東沒有派對</h5>
+                
+                <div class="hud-box p-3 bg-dark mb-4" style="--cyber-cyan: var(--cyber-pink); border-color: rgba(255,0,85,0.2);">
+                  <p class="small text-secondary mb-0" id="band-story">
+                    「草東沒有派對」是當代台灣獨立音樂的破壞性巨靈。粗獷的垃圾搖滾與崩世代獨特的虛無呢喃，精準擊中20-40歲窒息生活中的宣洩缺口。這段30秒音頻將引領你穿越霓虹霧氣，直達最赤裸的痛苦邊界。
+                  </p>
+                </div>
+
+                <!-- 音頻控制 -->
+                <div class="d-flex align-items-center gap-3">
+                  <button class="btn btn-outline-info rounded-0 p-3" id="btn-prev" onclick="changeTrack(-1)">
+                    <i data-lucide="skip-back"></i>
+                  </button>
+                  <button class="cyber-btn cyber-btn-yellow py-3 px-4 d-flex align-items-center" id="btn-play" onclick="togglePlay()">
+                    <i data-lucide="play" class="me-2" id="play-icon"></i>
+                    <span id="play-text">啟動感官連結</span>
+                  </button>
+                  <button class="btn btn-outline-info rounded-0 p-3" id="btn-next" onclick="changeTrack(1)">
+                    <i data-lucide="skip-forward"></i>
+                  </button>
+                </div>
+
+                <!-- 虛擬進度條 -->
+                <div class="mt-4">
+                  <div class="d-flex justify-content-between font-mono text-muted small mb-1">
+                    <span id="player-time">00:00</span>
+                    <span>00:30</span>
+                  </div>
+                  <div class="progress rounded-0" style="height: 6px; background-color: rgba(255,255,255,0.1);">
+                    <div class="progress-bar bg-info progress-bar-striped progress-bar-animated" id="track-progress" role="progressbar" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- 隱藏的音頻播放器 -->
+                <audio id="audio-element" preload="auto" ontimeupdate="updateProgress()" onended="onTrackEnded()"></audio>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分割線裝飾 -->
+  <div class="container">
+    <hr style="border-top: 2px dashed rgba(255, 0, 85, 0.4);">
+  </div>
+
+  <!-- 3. 交易終端 Shop Section -->
+  <section id="shop" class="py-5">
+    <div class="container">
+      <div class="row mb-5 justify-content-between align-items-end">
+        <div class="col-lg-6">
+          <span class="font-mono text-cyber-yellow glow-yellow fs-5 d-block mb-1">[HARDWARE_STREET_MERCHANT]</span>
+          <h2 class="shop-title font-cyber text-white display-6">交易終端 // 記憶晶片特裝版</h2>
+          <p class="text-secondary mt-2">我們不賣單純的塑膠唱片。這裡所有封包均為「記憶晶片特裝版」：結合實體載體、無損數位原始檔及聯名賽博外設周邊。</p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+          <div class="btn-group font-mono" role="group">
+            <button class="btn btn-outline-info btn-sm active" onclick="filterShop('all')">ALL_DATA</button>
+            <button class="btn btn-outline-info btn-sm" onclick="filterShop('vinyl')">VINYL</button>
+            <button class="btn btn-outline-info btn-sm" onclick="filterShop('cassette')">CASSETTE</button>
+            <button class="btn btn-outline-info btn-sm" onclick="filterShop('merch')">CYBER_GEAR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 商品網格 -->
+      <div class="row g-4" id="shop-items">
+        
+        <!-- 商品 1 -->
+        <div class="col-md-4 shop-item-card" data-category="vinyl">
+          <div class="card bg-dark text-white rounded-0 cyber-card hud-box p-3 h-100 position-relative" style="--cyber-cyan: var(--cyber-pink);">
+            <span class="card-badge">HOT SEAL</span>
+            <div class="ratio ratio-1x1 mb-3">
+              <img src="imgs/pic1.png" alt="草東沒有派對 醜奴兒" class="img-fluid object-fit-cover">
+            </div>
+            
+            <div class="card-body p-0 d-flex flex-column">
+              <span class="font-mono text-cyber-cyan small mb-1">[特裝黑膠套裝 // CHIP_01]</span>
+              <h4 class="card-title font-cyber text-white fs-5">草東沒有派對《醜奴兒》賽博重置紀念黑膠</h4>
+              <p class="card-text text-secondary small flex-grow-1">
+                包含：180g螢光粉重磅黑膠 + 樂團聯名數位硬體防偽扣 + 24bit/96kHz WAV母帶解密下載卡。
+              </p>
+              
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary">
+                <span class="font-cyber text-cyber-yellow fs-4 fw-bold">N$ 1,580</span>
+                <button class="cyber-btn cyber-btn-yellow py-2 px-3 small" onclick="addToCart('草東沒有派對《醜奴兒》賽博重置紀念黑膠', 1580)">
+                  <i data-lucide="plus" class="me-1"></i>載入終端
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 商品 2 -->
+        <div class="col-md-4 shop-item-card" data-category="cassette">
+          <div class="card bg-dark text-white rounded-0 cyber-card hud-box p-3 h-100 position-relative" style="--cyber-cyan: var(--cyber-yellow);">
+            <span class="card-badge" style="background-color: var(--cyber-cyan); color: #000;">LIMITED</span>
+            <div class="ratio ratio-1x1 mb-3">
+              <img src="imgs/pic2.png" alt="落日飛車 SOFT STORM" class="img-fluid object-fit-cover">
+            </div>
+            
+            <div class="card-body p-0 d-flex flex-column">
+              <span class="font-mono text-cyber-yellow small mb-1">[金屬高偏壓磁帶 // CHIP_02]</span>
+              <h4 class="card-title font-cyber text-white fs-5">落日飛車《SOFT STORM》低溫電子低噪磁帶</h4>
+              <p class="card-text text-secondary small flex-grow-1">
+                包含：太空青透明殼金屬磁帶 + 概念卡帶隨身聽 (USB數位錄音輸出功能) + 迷幻城市全彩畫冊。
+              </p>
+              
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary">
+                <span class="font-cyber text-cyber-yellow fs-4 fw-bold">N$ 1,200</span>
+                <button class="cyber-btn cyber-btn-yellow py-2 px-3 small" onclick="addToCart('落日飛車《SOFT STORM》低溫電子低噪磁帶', 1200)">
+                  <i data-lucide="plus" class="me-1"></i>載入終端
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 商品 3 -->
+        <div class="col-md-4 shop-item-card" data-category="merch">
+          <div class="card bg-dark text-white rounded-0 cyber-card hud-box p-3 h-100 position-relative" style="--cyber-cyan: var(--cyber-cyan);">
+            <span class="card-badge" style="background-color: var(--cyber-pink); color: #fff;">EXCLUSIVE</span>
+            <div class="ratio ratio-1x1 mb-3">
+              <img src="imgs/pic3.png" alt="血肉果汁機面具音響" class="img-fluid object-fit-cover">
+            </div>
+            
+            <div class="card-body p-0 d-flex flex-column">
+              <span class="font-mono text-cyber-pink small mb-1">[硬體外設裝備 // CHIP_03]</span>
+              <h4 class="card-title font-cyber text-white fs-5">血肉果汁機「建宮蓋廟」全息投影面具音響</h4>
+              <p class="card-text text-secondary small flex-grow-1">
+                包含：1/4比例豬頭重低音藍牙喇叭 + LED全息動態面板 (內建重金屬動態聲光反饋) + 獨佔單曲封包。
+              </p>
+              
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary">
+                <span class="font-cyber text-cyber-yellow fs-4 fw-bold">N$ 2,480</span>
+                <button class="cyber-btn cyber-btn-yellow py-2 px-3 small" onclick="addToCart('血肉果汁機面具音響', 2480)">
+                  <i data-lucide="plus" class="me-1"></i>載入終端
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 購物車抽屜 (Drawer) -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="p-4 border-bottom border-secondary d-flex justify-content-between align-items-center">
+      <h4 class="font-cyber text-cyber-cyan glow-cyan mb-0 d-flex align-items-center">
+        <i data-lucide="terminal" class="me-2 text-cyber-yellow" style="width:20px;"></i>
+        交易購物終端
+      </h4>
+      <button class="btn btn-outline-danger btn-sm rounded-0" onclick="toggleCart(false)">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    
+    <!-- 購物清單 -->
+    <div class="p-4 flex-grow-1 overflow-auto" id="cart-items-container">
+      <p class="text-muted font-mono text-center my-5">[未檢測到有效記憶載體，請前往終端加入商品]</p>
+    </div>
+    
+    <!-- 結帳區域 -->
+    <div class="p-4 border-top border-secondary bg-black">
+      <div class="d-flex justify-content-between mb-2 font-mono">
+        <span class="text-secondary">記憶數據大小 (數量)</span>
+        <span id="cart-total-qty">0 bytes</span>
+      </div>
+      <div class="d-flex justify-content-between mb-4 font-mono">
+        <span class="text-cyber-cyan">加密交易總額 (TWD)</span>
+        <span class="text-cyber-yellow fw-bold fs-4" id="cart-total-price">N$ 0</span>
+      </div>
+      
+      <button class="cyber-btn cyber-btn-yellow w-full py-3" onclick="triggerCheckout()">
+        確認資料封包並寫入硬碟 (結帳)
+      </button>
+    </div>
+  </div>
+
+  <!-- 全域提示通知 -->
+  <div class="cyber-toast" id="cyber-toast">
+    &gt;&gt; [系統通知]: 商品已寫入快取記憶體！
+  </div>
+
+  <!-- Footer 資訊 -->
+  <footer class="bg-black py-5 border-top border-secondary text-center">
+    <div class="container">
+      <p class="font-cyber text-cyber-pink glow-pink mb-2">NEON TERMINAL // 霓虹終端</p>
+      <p class="small text-secondary mb-4">
+        我們是一群隱匿在高雄、台北暗街的賽博朋克唱片愛好者。專注走私發掘於台灣地下深處的稀有音訊。
+      </p>
+      <p class="font-mono text-muted small mb-0">
+        &copy; 2026 NEON TERMINAL. HIGH TECH. LOW LIFE. ALL MEMORIES REGISTERED.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // 初始化 Lucide 圖標
+    lucide.createIcons();
+
+    /* --- 1. 黑客過濾問答機制 --- */
+    function verifyQuiz(isCorrect) {
+      const container = document.getElementById('quiz-container');
+      const result = document.getElementById('quiz-result');
+      
+      if (isCorrect) {
+        container.classList.add('d-none');
+        result.classList.remove('d-none');
+        showToast('驗證成功！黑客權限已開啟，已解鎖隱藏折扣。');
+      } else {
+        // 抖動特效
+        const filterCard = document.querySelector('.filter-card');
+        filterCard.style.animation = 'none';
+        filterCard.offsetHeight; // 觸發重繪
+        filterCard.style.border = '2px solid var(--cyber-pink)';
+        filterCard.style.boxShadow = '0 0 25px rgba(255, 0, 85, 0.4)';
+        
+        showToast('驗證失敗：你可能不是真核心樂迷，系統鎖定中。請重試。');
+        setTimeout(() => {
+          filterCard.style.border = '1px solid var(--cyber-yellow)';
+          filterCard.style.boxShadow = '0 0 20px rgba(252, 238, 10, 0.15)';
+        }, 1500);
+      }
+    }
+
+    /* --- 2. 虛擬音頻播放器資料與核心邏輯 --- */
+    const tracks = [
+      {
+        id: 0,
+        name: "大風吹 (賽博高偏壓重置)",
+        band: "草東沒有派對",
+        story: "《大風吹》是當代台灣獨立搖滾最具破壞力與嘲諷感的象徵之作。厚重吉他失真與狂亂的主唱吼叫，在賽博世界中被賦予了強烈的低音合成器反饋，重擊聽眾大腦的神經網絡。",
+        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", // 公用示範音檔
+        color: "var(--cyber-pink)"
+      },
+      {
+        id: 1,
+        name: "SOFT STORM / 溫柔風暴",
+        band: "落日飛車",
+        story: "「落日飛車」以浪漫至死的復古Synth-Pop聞名。這首《Soft Storm》完美詮釋了下著冷雨的霓虹高樓街景：慵懶薩克斯風與極簡電子鼓點，提供完美的顱內放鬆方案。",
+        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+        color: "var(--cyber-cyan)"
+      },
+      {
+        id: 2,
+        name: "建宮蓋廟 // 豬頭邪神降臨",
+        band: "血肉果汁機",
+        story: "「建宮蓋廟」將最道地的台灣傳統廟宇五聲音階、重金屬雙踏與極限電子音色完美揉合。這是一場重金屬樂迷與台灣本土民俗的數位邪典狂歡，體驗極具張力的聲能洗禮。",
+        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+        color: "var(--cyber-yellow)"
+      }
+    ];
+
+    let currentTrackIdx = 0;
+    let isPlaying = false;
+    const audio = document.getElementById('audio-element');
+
+    // 生成虛擬音量波動條 (Visualizer)
+    const visualizer = document.getElementById('visualizer');
+    const barCount = 18;
+    for (let i = 0; i < barCount; i++) {
+      const bar = document.createElement('div');
+      bar.classList.add('visualizer-bar');
+      visualizer.appendChild(bar);
+    }
+
+    let visualizerInterval;
+    function startVisualizer() {
+      const bars = document.querySelectorAll('.visualizer-bar');
+      visualizerInterval = setInterval(() => {
+        bars.forEach(bar => {
+          if (isPlaying) {
+            const height = Math.floor(Math.random() * 30) + 5;
+            bar.style.height = `${height}px`;
+            bar.style.backgroundColor = tracks[currentTrackIdx].color;
+          } else {
+            bar.style.height = `5px`;
+          }
+        });
+      }, 100);
+    }
+
+    function stopVisualizer() {
+      clearInterval(visualizerInterval);
+      const bars = document.querySelectorAll('.visualizer-bar');
+      bars.forEach(bar => bar.style.height = `5px`);
+    }
+
+    function loadTrack(index) {
+      const track = tracks[index];
+      document.getElementById('current-cassette-title').textContent = `${track.band} - ${track.name}`;
+      document.getElementById('track-name').textContent = track.name;
+      document.getElementById('band-name').textContent = track.band;
+      document.getElementById('band-story').textContent = track.story;
+      
+      // 更新卡帶自訂發光線索
+      document.querySelector('.cassette-label').style.borderColor = track.color;
+      
+      audio.src = track.audioUrl;
+      resetProgress();
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        document.getElementById('play-icon').setAttribute('data-lucide', 'play');
+        document.getElementById('play-text').textContent = "啟動感官連結";
+        document.getElementById('spindle-left').classList.remove('spinning');
+        document.getElementById('spindle-right').classList.remove('spinning');
+        stopVisualizer();
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          document.getElementById('play-icon').setAttribute('data-lucide', 'pause');
+          document.getElementById('play-text').textContent = "暫停感官同步";
+          document.getElementById('spindle-left').classList.add('spinning');
+          document.getElementById('spindle-right').classList.add('spinning');
+          startVisualizer();
+        }).catch(err => {
+          console.log("Audio load error, using fallback simulated playback", err);
+          // 在無有效音源載入時進行偽播放模擬
+          isPlaying = true;
+          document.getElementById('play-icon').setAttribute('data-lucide', 'pause');
+          document.getElementById('play-text').textContent = "暫停感官同步";
+          document.getElementById('spindle-left').classList.add('spinning');
+          document.getElementById('spindle-right').classList.add('spinning');
+          startVisualizer();
+          simulateProgress();
+        });
+      }
+      lucide.createIcons();
+    }
+
+    function changeTrack(direction) {
+      isPlaying = false;
+      audio.pause();
+      stopVisualizer();
+      
+      currentTrackIdx += direction;
+      if (currentTrackIdx < 0) currentTrackIdx = tracks.length - 1;
+      if (currentTrackIdx >= tracks.length) currentTrackIdx = 0;
+
+      loadTrack(currentTrackIdx);
+      togglePlay();
+    }
+
+    function updateProgress() {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / Math.min(audio.duration, 30)) * 100; // 限縮在 30 秒試聽
+      document.getElementById('track-progress').style.width = `${Math.min(pct, 100)}%`;
+      
+      // 更新時間顯示
+      const currentMin = Math.floor(audio.currentTime / 60);
+      const currentSec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
+      document.getElementById('player-time').textContent = `${currentMin}:${currentSec}`;
+
+      // 30 秒限制
+      if (audio.currentTime >= 30) {
+        onTrackEnded();
+      }
+    }
+
+    let fakeProgressInterval;
+    function simulateProgress() {
+      let currentSec = 0;
+      clearInterval(fakeProgressInterval);
+      fakeProgressInterval = setInterval(() => {
+        if (!isPlaying) {
+          clearInterval(fakeProgressInterval);
+          return;
+        }
+        currentSec += 1;
+        if (currentSec > 30) {
+          onTrackEnded();
+          clearInterval(fakeProgressInterval);
+          return;
+        }
+        const pct = (currentSec / 30) * 100;
+        document.getElementById('track-progress').style.width = `${pct}%`;
+        document.getElementById('player-time').textContent = `00:${currentSec.toString().padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    function resetProgress() {
+      document.getElementById('track-progress').style.width = '0%';
+      document.getElementById('player-time').textContent = '00:00';
+    }
+
+    function onTrackEnded() {
+      audio.pause();
+      audio.currentTime = 0;
+      isPlaying = false;
+      document.getElementById('play-icon').setAttribute('data-lucide', 'play');
+      document.getElementById('play-text').textContent = "啟動感官連結";
+      document.getElementById('spindle-left').classList.remove('spinning');
+      document.getElementById('spindle-right').classList.remove('spinning');
+      stopVisualizer();
+      lucide.createIcons();
+      showToast("30秒感官試聽結束，寫入完整版本至晶片中。");
+    }
+
+    // 首次載入第一首歌
+    loadTrack(0);
+
+    /* --- 3. 交易終端商品過濾與購物車核心邏輯 --- */
+    let cart = [];
+
+    function filterShop(category) {
+      const cards = document.querySelectorAll('.shop-item-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.classList.remove('d-none');
+        } else {
+          card.classList.add('d-none');
+        }
+      });
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        drawer.classList.add('open');
+      } else {
+        drawer.classList.remove('open');
+      }
+    }
+
+    function addToCart(title, price) {
+      const existing = cart.find(item => item.title === title);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ title, price, qty: 1 });
+      }
+      renderCart();
+      showToast(`&gt; 已解密封包 [${title}] 寫入交易終端`);
+    }
+
+    function removeFromCart(title) {
+      cart = cart.filter(item => item.title !== title);
+      renderCart();
+    }
+
+    function updateQty(title, offset) {
+      const item = cart.find(item => item.title === title);
+      if (item) {
+        item.qty += offset;
+        if (item.qty <= 0) {
+          removeFromCart(title);
+        } else {
+          renderCart();
+        }
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const totalQtyEl = document.getElementById('cart-total-qty');
+      const totalPriceEl = document.getElementById('cart-total-price');
+      const cartCountEl = document.getElementById('cart-count');
+
+      // 更新徽章數量
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      cartCountEl.textContent = totalCount;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-muted font-mono text-center my-5">[未檢測到有效記憶載體，請前往終端加入商品]</p>`;
+        totalQtyEl.textContent = '0 bytes';
+        totalPriceEl.textContent = 'N$ 0';
+        return;
+      }
+
+      let totalCost = 0;
+      let html = '<div class="d-flex flex-column gap-3">';
+      
+      cart.forEach(item => {
+        const cost = item.price * item.qty;
+        totalCost += cost;
+        html += `
+          <div class="hud-box p-3 bg-dark d-flex flex-column" style="--cyber-cyan: var(--cyber-pink); border-color: rgba(255,0,85,0.15);">
+            <div class="d-flex justify-content-between">
+              <span class="small font-mono text-cyber-cyan glow-cyan">${item.title}</span>
+              <button class="btn btn-sm text-danger p-0 border-0" onclick="removeFromCart('${item.title}')">
+                <i data-lucide="trash-2" style="width:16px;"></i>
+              </button>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-info btn-xs py-0 px-2 rounded-0 text-white" onclick="updateQty('${item.title}', -1)">-</button>
+                <span class="font-mono text-white text-xs">${item.qty} pack</span>
+                <button class="btn btn-outline-info btn-xs py-0 px-2 rounded-0 text-white" onclick="updateQty('${item.title}', 1)">+</button>
+              </div>
+              <span class="font-mono text-cyber-yellow fw-bold">N$ ${cost.toLocaleString()}</span>
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      container.innerHTML = html;
+      lucide.createIcons();
+
+      // 計算 bytes 作為趣味賽博指標
+      totalQtyEl.textContent = `${(totalCount * 128).toFixed(1)} MB`;
+      totalPriceEl.textContent = `N$ ${totalCost.toLocaleString()}`;
+    }
+
+    function triggerCheckout() {
+      if (cart.length === 0) {
+        showToast('無法建立傳輸協議：購物清單為空。');
+        return;
+      }
+      showToast('協議建立成功！正在與高雄走私街頭連線寫入記憶晶片中...');
+      setTimeout(() => {
+        alert('【SYSTEM REPORT】:\n記憶包傳輸協議已寫入！我們已經派出外設快遞人猿（外送員），預計 48 小時內會將實體記憶體與數位防偽晶片載入您登記的坐標中！');
+        cart = [];
+        renderCart();
+        toggleCart(false);
+      }, 1500);
+    }
+
+    /* --- 4. 賽博龐克全域浮動提示 --- */
+    function showToast(message) {
+      const toast = document.getElementById('cyber-toast');
+      toast.innerHTML = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
